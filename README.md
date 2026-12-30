@@ -1,91 +1,107 @@
 # Dynamic Embedded Logger
 
-A lightweight C++ logging subsystem built for resource-constrained, real-time embedded environments — designed to keep high-frequency execution paths as close to zero-cost as possible when logging is off.
+A small C++14 logging library for loops where performance matters. Logging can be switched on and off while the program runs, and a disabled log call costs very little.
 
----
+## Highlights
 
-## ✨ Highlights
+- **Cheap when off:** each call is gated by one global flag. When it is `false`, `logger()` is not called and its arguments are not evaluated.
+- **Per-subsystem severity:** `SYSTEM`, `NAV` and `MOTOR` each have their own threshold, adjustable at runtime.
+- **Tested:** GoogleTest unit tests, Robot Framework integration tests and a disassembly check.
+- **Small:** one header and one source file, using only the C++ standard library.
 
--  **Near-zero overhead when disabled** - a single short-circuited boolean check gates every log call; no function call, no formatting, no I/O when logging is off.
--  **Per-subsystem, per-severity thresholds** - filter `NAV`, `MOTOR`, `SYSTEM`, and future subsystems independently, at runtime, without recompiling.
--  **Tested with GoogleTest and Robot Framework** - automated unit tests assert exact output for every threshold boundary, backed by an automated integration suite that exercises the compiled driver binary end-to-end.
--  **Minimal surface area** - one header, one source file, no external dependencies beyond the C++ standard library and (optionally) GTest for testing.
--  **CMake-driven build** - a single `cmake --build .` produces the library, driver binary, and test suite together.
--  **Disassembly-verified** - `objdump -d` on a Release build confirms `high_frequency_loop()` compiles to a single byte-compare and conditional jump before the `logger()` call site — when logging is disabled, execution returns before the call instruction is ever reached, with no argument setup or I/O.
+## Overview
 
----
-
-## 📖 Overview
-
-Embedded main loops often run thousands of iterations per second, and it's tempting to gate logging with a plain `if (logging_enabled)` check scattered through the hot path. That works, but it means paying a comparison — and often argument evaluation — on every single iteration, even when logging is off 99% of the time.
-
-This project takes a different approach: it leans on C++'s short-circuit evaluation of `&&` to skip the log call entirely when logging is disabled, rather than branching into it and immediately returning. Each log statement looks like this:
+A log call looks like this:
 
 ```cpp
 log_enabled && logger(LOG_NAV, LOG_LEVEL_INFO, "Position updated");
 ```
 
-When `log_enabled` is `false`, the right-hand side is never evaluated — no function call, no argument setup, nothing. When logging is on, `logger()` runs a second, cheap check against a per-subsystem severity threshold (`system_thresholds[LOG_NAV]`, for example) before it ever touches `printf`. That gives you two independent knobs — a global kill switch and fine-grained per-subsystem verbosity — without adding meaningful cost to the paths that matter most.
+C++ evaluates the right side of the `&&` only if the left side is `true`. When `log_enabled` is `false`, the program reads the flag, branches and moves on. A plain `if (log_enabled)` compiles to the same check here; `&&` is just a compact way to write it on one line.
 
-### 🧭 Where this fits
+When logging is on, `logger()` compares the message's level with the subsystem's threshold and prints only if it passes. A subsystem that doesn't exist is rejected.
 
-Most embedded projects reach for one of a few existing options: full-featured logging libraries like `spdlog` or `glog` (powerful, but often heavier than a microcontroller budget allows), preprocessor-based logging macros that strip calls entirely at compile time (fast, but inflexible — you can't turn logging on in the field), or a bare `printf` sprinkled through the code (flexible, but with no structure, no severity levels, and no way to silence it cheaply). This project sits in between: it keeps runtime flexibility — you can flip logging and adjust verbosity while the system is running — while keeping the disabled-state cost close to what a compile-time-stripped macro would give you.
+The cost when disabled is near zero, not zero.
 
-### 👤 Who built this
+If you are looking for true zero overhead, use macros. A preprocessor macro controlled by a build setting can leave log calls out of the compiled program entirely. The trade-off is that you can't turn logging back on without rebuilding.
 
-This project is a personal learning exercise in low-level performance-conscious C++ design, built to explore how far you can push runtime logging controls before they start costing real CPU cycles on hot paths. See the [Author](#-author) section below for more.
-
----
-
-## 🚀 Usage
-
-Set a severity threshold per subsystem, enable logging, and call `logger()` from anywhere in your code:
+## Usage
 
 ```cpp
 #include "embedded_logger.h"
 
-set_system_log_level(LOG_NAV, LOG_LEVEL_INFO); // NAV logs INFO and higher
-setting();                                     // toggle log_enabled on
+set_system_log_level(LOG_NAV, LOG_LEVEL_INFO);   // NAV logs INFO and more severe
+setting();                                       // toggles logging on or off
 
 log_enabled && logger(LOG_NAV, LOG_LEVEL_INFO, "Position updated");
-// -> System: NAV    INFO: Position updated
+// prints: System: NAV    INFO: Position updated
 
 log_enabled && logger(LOG_NAV, LOG_LEVEL_DEBUG, "Raw sensor dump");
-// -> filtered out; DEBUG is below the NAV threshold
+// prints nothing: DEBUG is below the NAV threshold
 ```
 
-Available severities, low to high: `LOG_LEVEL_NONE`, `LOG_LEVEL_CRITICAL`, `LOG_LEVEL_ERROR`, `LOG_LEVEL_WARNING`, `LOG_LEVEL_INFO`, `LOG_LEVEL_DEBUG`.
+Logging starts off, and every threshold starts at `LOG_LEVEL_NONE`.
 
-Available subsystems: `LOG_SYSTEM`, `LOG_NAV`, `LOG_MOTOR` (extend `LogSubsystem` in `embedded_logger.h` to add more).
+- **Levels, most to least severe:** `CRITICAL`, `ERROR`, `WARNING`, `INFO`, `DEBUG` (each prefixed `LOG_LEVEL_`).
+- **Subsystems:** `LOG_SYSTEM`, `LOG_NAV`, `LOG_MOTOR`. To add one, put it before `LOG_MAX` in `embedded_logger.h`, then add its name in `get_log_subsystem_string()` and a starting threshold in `system_thresholds`.
 
----
-
-## 🧰 Installation
+## Getting started
 
 ### Prerequisites
 
-- GCC/G++ (C++14 or later)
-- CMake (v3.24+)
-- GoogleTest (`libgtest-dev`) — only required if building the test suite
+- Linux or WSL
+- G++ with C++14 support
+- CMake 3.24 or later
+- GoogleTest and gcovr
+- Python 3 with Robot Framework, for the integration tests
+- `objdump` (part of binutils), for the disassembly check
 
-### Build
-
-```bash
-mkdir build && cd build
-cmake -D CMAKE_BUILD_TYPE=Debug ..
-cmake --build .
-```
-
-### Run
+On Ubuntu:
 
 ```bash
-./bin/embedded_logger_bin              # driver binary
-./bin/embedded_logger_unittest_bin     # GoogleTest suite
-cmake --build . --target check  # run tests + generate coverage report
+sudo apt-get install g++ cmake binutils libgtest-dev gcovr python3-venv
+python3 -m venv ~/.venvs/logger
+source ~/.venvs/logger/bin/activate
+pip install -r integration/requirements.txt
 ```
 
----
+### Build and test everything
 
-## ✍️ Author
+From the project's top folder:
 
-Built by **Benjamin Woodruff** as a hands-on exploration of low-overhead runtime logging design for embedded systems — covering short-circuit evaluation, per-subsystem verbosity control, and validating both behavior with GoogleTest.
+```bash
+./test/run_all.sh
+```
+
+This deletes any pre-existing `build/` and `results/`, makes a Debug build, then runs the unit tests with a coverage report, the integration tests and the disassembly check. It stops at the first failure.
+
+### Run the demo
+
+After building:
+
+```bash
+./build/bin/embedded_logger_bin
+```
+
+## Verifying the overhead claim
+
+```bash
+./test/verify_zero_overhead.sh
+```
+
+The script makes an optimized (`-O2`) build and checks that the demo's logging function can return before it reaches any call to `logger()`. See [test/Proof.md](test/Proof.md).
+
+## Limitations
+
+- The overhead has been checked only on x86-64 with GCC, not on embedded hardware.
+- Not thread-safe.
+- Output goes to `printf`.
+- The header can be used from C++ only.
+
+## Author
+
+Built by **Benjamin Woodruff** from a starter C++ project template, as a way to learn about low-overhead logging.
+
+## License
+
+GPL-3.0. See [LICENSE.txt](LICENSE.txt).

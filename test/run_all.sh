@@ -4,7 +4,7 @@ set -euo pipefail
 SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" &> /dev/null && pwd)"
 cd "$SCRIPT_DIR/.."
 
-rm -rf build & rm -rf results
+rm -rf build && rm -rf results
 
 cmake -B build -DCMAKE_BUILD_TYPE=Debug
 
