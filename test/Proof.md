@@ -2,7 +2,7 @@
 
 This document is the evidence behind the "near-zero overhead when disabled"
 claim in the README. It was produced by running
-[`test/verify_zero_overhead.sh`](test/verify_zero_overhead.sh)
+[`verify_zero_overhead.sh`](test/verify_zero_overhead.sh)
 against a Release build (`-O2`, no debug/coverage flags).
 
 ## Method
@@ -49,5 +49,5 @@ confirms the mechanism described in `main.cpp`:
 log_enabled && logger(LOG_NAV, LOG_LEVEL_INFO, "Position updated");
 ```
 
-Reproduce this yourself: `./verification/verify_zero_overhead.sh` from the
+Reproduce this yourself: `./test/verify_zero_overhead.sh` from the
 repo root (requires `cmake`, a C++14 compiler, and `objdump`).
