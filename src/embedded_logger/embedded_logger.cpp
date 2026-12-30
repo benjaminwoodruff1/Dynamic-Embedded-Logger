@@ -42,7 +42,18 @@ extern "C" {
     }
 
     bool logger(LogSubsystem subsystem, LogLevel level, const char* message){
-        if (subsystem >= LOG_MAX || level == LOG_LEVEL_NONE || level > system_thresholds[subsystem]){
+        if (subsystem >= LOG_MAX || level == LOG_LEVEL_NONE) {
+            return false;
+        }
+        if (message == nullptr) {
+            if (level >= LOG_LEVEL_ERROR) {
+                level = LOG_LEVEL_ERROR;
+            }
+            printf("System: %s    %s: nullptr    try again\n", get_log_subsystem_string(subsystem), get_log_level_string(level));
+            return true;
+        }
+        if (level > system_thresholds[subsystem])
+        {
             return false;
         }
         printf("System: %s    %s: %s\n", get_log_subsystem_string(subsystem), get_log_level_string(level), message);

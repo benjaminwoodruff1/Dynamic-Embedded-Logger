@@ -53,3 +53,12 @@ TEST(LoggerTest, LevelNONE) {
     std::string output = testing::internal::GetCapturedStdout();
     EXPECT_EQ(output, "");
 }
+
+TEST(LoggerTest, Nullptr) {
+    set_system_log_level(LOG_NAV, LOG_LEVEL_NONE);
+    testing::internal::CaptureStdout();
+    logger(LOG_NAV, LOG_LEVEL_INFO, nullptr);
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "System: NAV    ERROR: nullptr    try again\n");
+    EXPECT_TRUE(logger(LOG_NAV, LOG_LEVEL_INFO, nullptr));
+}

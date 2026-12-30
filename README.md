@@ -19,7 +19,7 @@ log_enabled && logger(LOG_NAV, LOG_LEVEL_INFO, "Position updated");
 
 C++ evaluates the right side of the `&&` only if the left side is `true`. When `log_enabled` is `false`, the program reads the flag, branches and moves on. A plain `if (log_enabled)` compiles to the same check here; `&&` is just a compact way to write it on one line.
 
-When logging is on, `logger()` compares the message's level with the subsystem's threshold and prints only if it passes. A subsystem that doesn't exist is rejected.
+When logging is on, `logger()` compares the message's level with the subsystem's threshold and prints only if it passes. A subsystem that doesn't exist is rejected. A `nullptr` message is treated as a fault. Its level is raised to at least `ERROR`, and it is reported even if the subsystem's threshold would filter it out. Nothing is reported while `log_enabled` is `false`, or if the level is `NONE` or the subsystem doesn't exist.
 
 The cost when disabled is near zero, not zero.
 
