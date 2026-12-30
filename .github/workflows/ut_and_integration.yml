@@ -52,6 +52,11 @@ jobs:
       run: |
         robot -T --outputdir results integration/main.robot
 
+    # Run integration tests. We continue on failure so that logs are uploaded if tests fail for debugging
+    - name: Run integration tests
+      run: |
+        robot -T --outputdir results test/run_all.sh
+
     - name: Upload artifact
       if: '!cancelled()'
       uses: actions/upload-artifact@v4
