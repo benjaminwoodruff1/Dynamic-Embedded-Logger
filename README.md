@@ -1,6 +1,6 @@
 # Dynamic Embedded Logger
 
-A small C++14 logging library for loops where performance matters. Logging can be switched on and off while the program runs, and a disabled log call costs very little.
+A small C++17 logging library for loops where performance matters. Logging can be switched on and off while the program runs, and a disabled log call costs very little.
 
 ## Highlights
 
@@ -50,7 +50,7 @@ Logging starts off, and every threshold starts at `LOG_LEVEL_NONE`.
 ### Prerequisites
 
 - Linux or WSL
-- G++ with C++14 support
+- G++ with C++17 support
 - CMake 3.24 or later
 - GoogleTest and gcovr
 - Python 3 with Robot Framework, for the integration tests

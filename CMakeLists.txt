@@ -20,7 +20,7 @@ cmake_minimum_required(VERSION 3.24.0)
 project(embedded_logger VERSION 1.0.0 LANGUAGES C CXX)
 
 # Specify the C++ standard
-set(CMAKE_CXX_STANDARD 14)
+set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED True)
 
 # All static and dynamic libraries go to build/lib

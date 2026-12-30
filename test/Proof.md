@@ -50,4 +50,4 @@ log_enabled && logger(LOG_NAV, LOG_LEVEL_INFO, "Position updated");
 ```
 
 Reproduce this yourself: `./test/verify_zero_overhead.sh` from the
-repo root (requires `cmake`, a C++14 compiler, and `objdump`).
+repo root (requires `cmake`, a C++17 compiler, and `objdump`).
