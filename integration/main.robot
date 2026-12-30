@@ -1,6 +1,6 @@
 *** Settings ***
 Documentation    Integration test suite that runs the logger driver binary
-...              (template_bin) and verifies its log output end-to-end,
+...              (embedded_logger_bin) and verifies its log output end-to-end,
 ...              exercising the log_enabled short-circuit gate and
 ...              per-subsystem severity filtering described in the README.
 ...              Build the binary first (see Build Instructions), then run
@@ -9,9 +9,9 @@ Library          Process
 Library          String
 
 *** Variables ***
-${CLI_CMD}        build/bin/template_bin
+${CLI_CMD}        build/bin/embedded_logger_bin
 # The logger prints 4 literal spaces between the subsystem and level fields
-# (see template.cpp). Built as variables here so Robot doesn't treat runs
+# (see embedded_logger.cpp). Built as variables here so Robot doesn't treat runs
 # of spaces in an inline literal as column separators.
 ${NAV_INFO}       System: NAV${SPACE * 4}INFO: Position updated
 ${NAV_CRITICAL}   System: NAV${SPACE * 4}CRITICAL: Position exposed

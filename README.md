@@ -42,7 +42,7 @@ This project is a personal learning exercise in low-level performance-conscious 
 Set a severity threshold per subsystem, enable logging, and call `logger()` from anywhere in your code:
 
 ```cpp
-#include "template.h"
+#include "embedded_logger.h"
 
 set_system_log_level(LOG_NAV, LOG_LEVEL_INFO); // NAV logs INFO and higher
 setting();                                     // toggle log_enabled on
@@ -56,7 +56,7 @@ log_enabled && logger(LOG_NAV, LOG_LEVEL_DEBUG, "Raw sensor dump");
 
 Available severities, low to high: `LOG_LEVEL_NONE`, `LOG_LEVEL_CRITICAL`, `LOG_LEVEL_ERROR`, `LOG_LEVEL_WARNING`, `LOG_LEVEL_INFO`, `LOG_LEVEL_DEBUG`.
 
-Available subsystems: `LOG_SYSTEM`, `LOG_NAV`, `LOG_MOTOR` (extend `LogSubsystem` in `template.h` to add more).
+Available subsystems: `LOG_SYSTEM`, `LOG_NAV`, `LOG_MOTOR` (extend `LogSubsystem` in `embedded_logger.h` to add more).
 
 ---
 
@@ -79,8 +79,8 @@ cmake --build .
 ### Run
 
 ```bash
-./bin/template_bin              # driver binary
-./bin/template_unittest_bin     # GoogleTest suite
+./bin/embedded_logger_bin              # driver binary
+./bin/embedded_logger_unittest_bin     # GoogleTest suite
 cmake --build . --target check  # run tests + generate coverage report
 ```
 

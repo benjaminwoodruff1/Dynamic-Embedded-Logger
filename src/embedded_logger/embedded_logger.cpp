@@ -1,4 +1,4 @@
-#include "template.h"
+#include "embedded_logger.h"
 
 extern "C" {
     // log setting (Default is False)

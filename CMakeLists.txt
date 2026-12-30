@@ -17,7 +17,7 @@
 cmake_minimum_required(VERSION 3.24.0)
 
 # Set the project name and version
-project(template VERSION 1.0.0 LANGUAGES C CXX)
+project(embedded_logger VERSION 1.0.0 LANGUAGES C CXX)
 
 # Specify the C++ standard
 set(CMAKE_CXX_STANDARD 14)

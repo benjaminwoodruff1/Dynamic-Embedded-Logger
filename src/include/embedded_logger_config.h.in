@@ -10,4 +10,4 @@
 
 // Define resource folder for UT suite
 // This path points to the folder with sample .cfg files
-#define TEMPLATE_UT_RESRC_PATH "${PROJECT_SOURCE_DIR}/test/cfg"
+#define EMBEDDED_LOGGER_UT_RESRC_PATH "${PROJECT_SOURCE_DIR}/test/cfg"

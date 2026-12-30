@@ -1,5 +1,5 @@
 #include <gtest/gtest.h>
-#include "template.h"
+#include "embedded_logger.h"
 
 // Test default log level is NONE
 TEST(LoggerTest, DefaultLogLevel) {

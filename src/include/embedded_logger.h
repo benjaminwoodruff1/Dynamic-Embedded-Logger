@@ -1,5 +1,5 @@
-#ifndef TEMPLATE_H
-#define TEMPLATE_H
+#ifndef EMBEDDED_LOGGER_H
+#define EMBEDDED_LOGGER_H
 
 #ifdef __cplusplus
 extern "C" {

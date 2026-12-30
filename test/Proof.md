@@ -8,7 +8,7 @@ against a Release build (`-O2`, no debug/coverage flags).
 ## Method
 
 1. Build Release: `cmake -DCMAKE_BUILD_TYPE=Release -DDO_UT=OFF -B build && cmake --build build`
-2. Disassemble the driver binary: `objdump -d --demangle build/bin/template_bin`
+2. Disassemble the driver binary: `objdump -d --demangle build/bin/embedded_logger_bin`
 3. Isolate `high_frequency_loop()` and confirm the disabled path (`log_enabled == false`)
    reaches a `ret` before any `call` to `logger()` is executed.
 
@@ -40,7 +40,7 @@ disabled path:
 - No stack allocation for the call (`sub $0x8,%rsp` is skipped)
 - No I/O (`logger()` itself is never entered, so `printf` is never reached)
 
-`logger()` is compiled into a separate shared object (`libtemplate.so`) and
+`logger()` is compiled into a separate shared object (`libembedded_logger.so`) and
 resolved dynamically via `logger@plt` — the skip is a genuine **runtime**
 short-circuit on the `&&` operator, not a compile-time optimization. This
 confirms the mechanism described in `main.cpp`:

@@ -16,7 +16,7 @@ rm -rf "$BUILD_DIR"
 cmake -DCMAKE_BUILD_TYPE=Release -DDO_UT=OFF -B "$BUILD_DIR" > /dev/null
 cmake --build "$BUILD_DIR" > /dev/null
 
-BIN="$BUILD_DIR/bin/template_bin"
+BIN="$BUILD_DIR/bin/embedded_logger_bin"
 DISASM=$(objdump -d --demangle "$BIN")
 
 # Extract just the high_frequency_loop() function body
