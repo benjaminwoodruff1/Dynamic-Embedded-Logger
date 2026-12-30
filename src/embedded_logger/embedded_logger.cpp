@@ -42,7 +42,7 @@ extern "C" {
     }
 
     bool logger(LogSubsystem subsystem, LogLevel level, const char* message){
-        if (subsystem >= LOG_MAX || level > system_thresholds[subsystem]){
+        if (subsystem >= LOG_MAX || level == LOG_LEVEL_NONE || level > system_thresholds[subsystem]){
             return false;
         }
         printf("System: %s    %s: %s\n", get_log_subsystem_string(subsystem), get_log_level_string(level), message);

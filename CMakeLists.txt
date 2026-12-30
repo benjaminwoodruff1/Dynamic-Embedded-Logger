@@ -45,7 +45,7 @@ option(DO_UT "Perform unit test suite" ON)
 # Release gets high efficiency optimization
 # MinSizeRel gets space optimization
 set(CMAKE_C_FLAGS_DEBUG "-Wall -g -Og --coverage")
-set(CMAKE_CXX_FLAGS_DEBUG "-Wall -g -Og --coverage")
+set(CMAKE_CXX_FLAGS_DEBUG "-Wall -g -Og --coverage -fsanitize=address")
 set(CMAKE_C_FLAGS_RELEASE "-Wall -O2")
 set(CMAKE_CXX_FLAGS_RELEASE "-Wall -O2")
 set(CMAKE_C_FLAGS_RELWITHDEBINFO "-Wall -O2 -g")

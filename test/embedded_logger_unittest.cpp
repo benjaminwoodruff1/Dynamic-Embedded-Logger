@@ -38,10 +38,18 @@ TEST(LoggerTest, FilterMotor) {
 }
 
 TEST(LoggerTest, LevelMAX) {
-    set_system_log_level(LOG_NAV, LOG_LEVEL_NONE);
+    set_system_log_level(LOG_NAV, LOG_LEVEL_CRITICAL);
     testing::internal::CaptureStdout();
-    logger(LOG_MAX, LOG_LEVEL_NONE, "Testing LOG_MAX");
+    logger(LOG_MAX, LOG_LEVEL_CRITICAL, "Testing LOG_MAX");
     std::string output = testing::internal::GetCapturedStdout();
     EXPECT_EQ(output, "");
     EXPECT_FALSE(logger(LOG_MAX, LOG_LEVEL_NONE, "Testing LOG_MAX"));
+}
+
+TEST(LoggerTest, LevelNONE) {
+    set_system_log_level(LOG_NAV, LOG_LEVEL_NONE);
+    testing::internal::CaptureStdout();
+    logger(LOG_NAV, LOG_LEVEL_NONE, "hello");
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "");
 }
