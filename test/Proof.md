@@ -2,7 +2,7 @@
 
 This document is the evidence behind the "near-zero overhead when disabled"
 claim in the README. It was produced by running
-[`verification/verify_zero_overhead.sh`](verification/verify_zero_overhead.sh)
+[`test/verify_zero_overhead.sh`](test/verify_zero_overhead.sh)
 against a Release build (`-O2`, no debug/coverage flags).
 
 ## Method

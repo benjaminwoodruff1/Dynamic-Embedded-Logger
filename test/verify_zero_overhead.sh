@@ -7,7 +7,7 @@
 # is a single compare + conditional jump, with no call instruction
 # executed when logging is off.
 #
-# Usage: ./verification/verify_zero_overhead.sh   (run from repo root)
+# Usage: ./test/verify_zero_overhead.sh   (run from repo root)
 
 set -euo pipefail
 
