@@ -26,3 +26,22 @@ TEST(LoggerTest, Filter) {
     std::string output = testing::internal::GetCapturedStdout();
     EXPECT_EQ(output, "System: NAV    WARNING: Battery low\n");
 }
+
+TEST(LoggerTest, FilterMotor) {
+    set_system_log_level(LOG_NAV, LOG_LEVEL_WARNING);
+    set_system_log_level(LOG_MOTOR, LOG_LEVEL_CRITICAL);
+    testing::internal::CaptureStdout();
+    logger(LOG_NAV, LOG_LEVEL_WARNING, "Slight buffering");
+    logger(LOG_MOTOR, LOG_LEVEL_WARNING, "Increased rotation speed. No issues");
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "System: NAV    WARNING: Slight buffering\n");
+}
+
+TEST(LoggerTest, LevelMAX) {
+    set_system_log_level(LOG_NAV, LOG_LEVEL_NONE);
+    testing::internal::CaptureStdout();
+    logger(LOG_MAX, LOG_LEVEL_NONE, "Testing LOG_MAX");
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "");
+    EXPECT_FALSE(logger(LOG_MAX, LOG_LEVEL_NONE, "Testing LOG_MAX"));
+}
