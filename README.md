@@ -72,7 +72,7 @@ Available subsystems: `LOG_SYSTEM`, `LOG_NAV`, `LOG_MOTOR` (extend `LogSubsystem
 
 ```bash
 mkdir build && cd build
-cmake ..
+cmake -D CMAKE_BUILD_TYPE=Debug ..
 cmake --build .
 ```
 

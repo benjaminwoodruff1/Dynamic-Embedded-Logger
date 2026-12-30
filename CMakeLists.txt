@@ -16,11 +16,6 @@
 # Minimum cmake version specification
 cmake_minimum_required(VERSION 3.24.0)
 
-# Include macros
-include(CheckIncludeFile)
-include(CheckIncludeFileCXX)
-include(FetchContent)
-
 # Set the project name and version
 project(template VERSION 1.0.0 LANGUAGES C CXX)
 
@@ -69,22 +64,6 @@ set(${CMAKE_PROJECT_NAME}_bin_src
 # Add the test and main executables
 add_executable(${CMAKE_PROJECT_NAME}_bin ${${CMAKE_PROJECT_NAME}_bin_src})
 IF(DO_UT)
-
-    ## Uncomment this block to do a local install of Google Test libraries
-    ## if you don't want to 'sudo apt-get -y install libgtest-dev' on your system
-    ## Install the google test libraries, setting relevant CMake policy to use
-    ## downloaded file metadata behavior for FetchContent
-    #cmake_policy(SET CMP0135 NEW)
-
-    #message(STATUS "Downloading googletest dependencies")
-    #FetchContent_Declare(
-    #    googletest
-    #    #URL https://github.com/google/googletest/archive/f8d7d77c06936315286eb55f8de22cd23c188571.zip
-    #    URL https://github.com/google/googletest/archive/b514bdc898e2951020cbdca1304b75f5950d1f59.zip
-    #)
-    #FetchContent_MakeAvailable(googletest)
-    #message(STATUS "Downloading googletest dependencies -- done")
-
     # Assert that Google Test is installed
     # Comment this line if doing local install as described above
     find_package(GTest REQUIRED)
