@@ -62,3 +62,25 @@ TEST(LoggerTest, Nullptr) {
     EXPECT_EQ(output, "System: NAV    ERROR: nullptr    try again\n");
     EXPECT_TRUE(logger(LOG_NAV, LOG_LEVEL_INFO, nullptr));
 }
+
+TEST(LoggerTest, SettingTogglesLogging) {
+    log_enabled = false;
+    EXPECT_FALSE(log_enabled);
+    setting();
+    EXPECT_TRUE(log_enabled);
+    setting();
+    EXPECT_FALSE(log_enabled);
+}
+
+TEST(LoggerTest, MOTORandDEBUG) {
+    set_system_log_level(LOG_MOTOR, LOG_LEVEL_DEBUG);
+    testing::internal::CaptureStdout();
+    logger(LOG_MOTOR, LOG_LEVEL_DEBUG, "All Good");
+    std::string output = testing::internal::GetCapturedStdout();
+    EXPECT_EQ(output, "System: MOTOR    DEBUG: All Good\n");
+}
+
+TEST(LoggerTest, DefaultCases) {
+    EXPECT_STREQ(get_log_level_string(LOG_LEVEL_NONE), "NONE");
+    EXPECT_STREQ(get_log_subsystem_string(LOG_MAX), "UNKNOWN");
+}
