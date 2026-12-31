@@ -43,7 +43,7 @@ TEST(LoggerTest, LevelMAX) {
     logger(LOG_MAX, LOG_LEVEL_CRITICAL, "Testing LOG_MAX");
     std::string output = testing::internal::GetCapturedStdout();
     EXPECT_EQ(output, "");
-    EXPECT_FALSE(logger(LOG_MAX, LOG_LEVEL_NONE, "Testing LOG_MAX"));
+    EXPECT_FALSE(logger(LOG_MAX, LOG_LEVEL_CRITICAL, "Testing LOG_MAX"));
 }
 
 TEST(LoggerTest, LevelNONE) {
